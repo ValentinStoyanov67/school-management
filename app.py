@@ -36,100 +36,82 @@ except Exception:
 
 def inject_css(theme: str):
     dark = theme == "Dark"
-    bg = "#0b1020" if dark else "#f4f7fb"
-    panel = "#121a2d" if dark else "#ffffff"
-    panel2 = "#18233a" if dark else "#eef3fa"
-    text = "#edf3ff" if dark else "#172033"
-    muted = "#9aa9c2" if dark else "#65738a"
-    border = "rgba(148,163,184,.16)" if dark else "rgba(30,50,80,.12)"
-    accent = "#7c6cff"
+    bg = "#080d19" if dark else "#f3f6fc"
+    panel = "#101827" if dark else "#ffffff"
+    panel2 = "#151f31" if dark else "#edf2fb"
+    text = "#f2f6ff" if dark else "#17233b"
+    muted = "#91a0b8" if dark else "#697991"
+    border = "rgba(148,163,184,.13)" if dark else "rgba(30,50,80,.10)"
     st.markdown(f"""
     <style>
     @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
-    :root {{
-      --bg:{bg}; --panel:{panel}; --panel2:{panel2}; --text:{text};
-      --muted:{muted}; --line:{border}; --accent:{accent};
-    }}
+    :root {{ --bg:{bg}; --panel:{panel}; --panel2:{panel2}; --text:{text}; --muted:{muted}; --line:{border}; --accent:#6685ff; }}
     html, body, [class*="css"] {{ font-family:'DM Sans',sans-serif; }}
-    .stApp {{ background:var(--bg); color:var(--text); }}
+    .stApp {{ background:radial-gradient(ellipse at 82% 0%, rgba(71,99,220,.13), transparent 34%), var(--bg); color:var(--text); }}
     [data-testid="stHeader"] {{ background:transparent; }}
-    [data-testid="stSidebar"] {{ background:var(--panel); border-right:1px solid var(--line); }}
-    [data-testid="stSidebar"] * {{ color:var(--text); }}
-    .block-container {{ padding-top:1.6rem; padding-bottom:3rem; max-width:1500px; }}
-    h1,h2,h3 {{ font-family:'Manrope',sans-serif; letter-spacing:-.04em; color:var(--text); }}
+    [data-testid="stToolbar"] {{ right:1rem; }}
+    .block-container {{ padding-top:2rem; padding-bottom:3.5rem; max-width:1480px; }}
+    h1,h2,h3,h4 {{ font-family:'Manrope',sans-serif; letter-spacing:-.045em; color:var(--text); }}
+    h1 {{ font-weight:800; }}
     p, label, .stMarkdown {{ color:var(--text); }}
-    .muted {{ color:var(--muted); }}
-    .hero {{
-      background:linear-gradient(115deg,#5145cd 0%,#7867f5 48%,#20b8a6 120%);
-      border-radius:24px; padding:30px 32px; color:white; position:relative;
-      overflow:hidden; box-shadow:0 18px 50px rgba(90,75,220,.22);
-      animation:rise .65s ease both;
-    }}
-    .hero:after {{
-      content:""; position:absolute; width:270px; height:270px; right:-55px; top:-130px;
-      border:1px solid rgba(255,255,255,.25); border-radius:50%;
-      box-shadow:0 0 0 28px rgba(255,255,255,.06),0 0 0 58px rgba(255,255,255,.04);
-    }}
-    .hero h1 {{ color:white; font-size:2.15rem; margin:0 0 8px 0; }}
-    .hero p {{ color:rgba(255,255,255,.86); margin:0; }}
-    .eyebrow {{ font-size:.72rem; text-transform:uppercase; letter-spacing:.16em;
-      font-weight:800; opacity:.78; }}
-    .metric-card {{
-      background:var(--panel); border:1px solid var(--line); border-radius:18px;
-      padding:19px 20px; min-height:125px; box-shadow:0 8px 25px rgba(20,35,70,.04);
-      animation:rise .55s ease both; transition:transform .2s,box-shadow .2s;
-    }}
-    .metric-card:hover {{ transform:translateY(-4px); box-shadow:0 14px 30px rgba(70,80,150,.12); }}
-    .metric-label {{ color:var(--muted); font-size:.82rem; font-weight:600; }}
-    .metric-value {{ color:var(--text); font-size:1.9rem; font-weight:800; margin-top:7px; }}
-    .metric-foot {{ color:var(--muted); font-size:.76rem; margin-top:3px; }}
-    .section-card {{
-      background:var(--panel); border:1px solid var(--line); border-radius:18px;
-      padding:20px; margin-bottom:14px;
-    }}
-    .pill {{
-      display:inline-block; padding:5px 10px; border-radius:999px;
-      background:rgba(124,108,255,.13); color:#a99eff; font-size:.74rem; font-weight:700;
-    }}
-    .welcome-small {{ color:var(--muted); font-size:.92rem; }}
-    .brand-mark {{
-      display:flex; align-items:center; gap:10px; font-family:'Manrope',sans-serif;
-      font-weight:800; font-size:1.25rem; letter-spacing:-.04em;
-    }}
-    .brand-icon {{
-      width:38px;height:38px;border-radius:13px;display:grid;place-items:center;
-      color:white;background:linear-gradient(135deg,#7665ff,#20b8a6);
-      box-shadow:0 8px 20px rgba(110,95,240,.3);
-    }}
-    div.stButton > button, div.stFormSubmitButton > button {{
-      border-radius:11px; border:1px solid var(--line); font-weight:700;
-      transition:all .18s ease; min-height:42px;
-    }}
-    div.stButton > button:hover, div.stFormSubmitButton > button:hover {{
-      transform:translateY(-2px); border-color:#8b7cff; box-shadow:0 7px 18px rgba(124,108,255,.15);
-    }}
-    .stTextInput input,.stTextArea textarea,.stNumberInput input,.stDateInput input,
-    .stSelectbox div[data-baseweb="select"] > div {{
-      border-radius:10px !important;
-    }}
-    [data-testid="stDataFrame"] {{ border:1px solid var(--line); border-radius:14px; overflow:hidden; }}
-    .login-wrap {{
-      max-width:520px; margin:4vh auto 0 auto; background:var(--panel);
-      border:1px solid var(--line); border-radius:24px; padding:30px;
-      box-shadow:0 20px 70px rgba(20,30,70,.10); animation:rise .5s ease both;
-    }}
-    .login-logo {{ text-align:center; margin-bottom:20px; }}
-    .login-logo .symbol {{ font-size:2.5rem; }}
-    .login-logo h1 {{ margin:4px 0; }}
-    .login-logo p {{ color:var(--muted); margin:0; }}
-    .stTabs [data-baseweb="tab-list"] {{ gap:8px; border-bottom:1px solid var(--line); }}
-    .stTabs [data-baseweb="tab"] {{ border-radius:10px 10px 0 0; padding:10px 16px; }}
-    @keyframes rise {{ from {{ opacity:0; transform:translateY(12px); }} to {{ opacity:1; transform:translateY(0); }} }}
-    @keyframes glow {{ 0%,100% {{ box-shadow:0 0 0 rgba(124,108,255,0); }} 50% {{ box-shadow:0 0 22px rgba(124,108,255,.18); }} }}
-    .live-dot {{ display:inline-block;width:8px;height:8px;border-radius:50%;background:#20c997;
-      margin-right:7px;box-shadow:0 0 0 5px rgba(32,201,151,.12);animation:glow 2s infinite; }}
-    .stAlert {{ border-radius:12px; }}
+    .muted,.welcome-small {{ color:var(--muted); }}
+
+    /* Navigation */
+    [data-testid="stSidebar"] {{ background:linear-gradient(180deg,{panel} 0%, {bg} 100%); border-right:1px solid var(--line); }}
+    [data-testid="stSidebar"] > div:first-child {{ padding-top:1.6rem; }}
+    [data-testid="stSidebar"] * {{ color:var(--text); }}
+    [data-testid="stSidebar"] [data-testid="stRadio"] > label {{ color:var(--muted); font-size:.68rem; font-weight:800; letter-spacing:.16em; }}
+    [data-testid="stSidebar"] [role="radiogroup"] {{ gap:5px; }}
+    [data-testid="stSidebar"] [role="radiogroup"] label {{ border:1px solid transparent; border-radius:12px; padding:9px 12px; transition:all .18s ease; }}
+    [data-testid="stSidebar"] [role="radiogroup"] label:hover {{ background:rgba(102,133,255,.09); border-color:var(--line); }}
+    [data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) {{ background:linear-gradient(100deg,rgba(102,133,255,.20),rgba(102,133,255,.06)); border-color:rgba(102,133,255,.27); }}
+    .brand-mark {{ display:flex; align-items:center; gap:12px; font-family:'Manrope',sans-serif; font-weight:800; font-size:1.3rem; letter-spacing:-.05em; }}
+    .brand-icon {{ width:42px;height:42px;border-radius:14px;display:grid;place-items:center;color:white;background:linear-gradient(135deg,#5278ff,#8b5cf6);box-shadow:0 9px 25px rgba(82,120,255,.32); }}
+
+    /* Hero and content surfaces */
+    .hero {{ background:linear-gradient(112deg,#253c91 0%,#465ed1 48%,#754dd1 100%); border:1px solid rgba(255,255,255,.16); border-radius:26px; padding:34px 36px; color:white; position:relative; overflow:hidden; box-shadow:0 22px 65px rgba(50,72,170,.25); animation:rise .55s ease both; }}
+    .hero:before {{ content:""; position:absolute; width:360px;height:360px;right:-95px;top:-210px;border-radius:50%;border:1px solid rgba(255,255,255,.24);box-shadow:0 0 0 34px rgba(255,255,255,.045),0 0 0 72px rgba(255,255,255,.035),0 0 0 112px rgba(255,255,255,.025); }}
+    .hero:after {{ content:"✦"; position:absolute; right:12%;bottom:10%;font-size:3.5rem;color:rgba(255,255,255,.16); }}
+    .hero h1 {{ color:white; font-size:clamp(2rem,4vw,2.8rem); margin:9px 0 8px; line-height:1.08; }}
+    .hero p {{ color:rgba(255,255,255,.82); margin:0; font-size:.98rem; }}
+    .eyebrow {{ font-size:.68rem; text-transform:uppercase; letter-spacing:.19em; font-weight:800; opacity:.78; }}
+    .metric-card {{ background:linear-gradient(145deg,var(--panel),var(--panel2)); border:1px solid var(--line); border-radius:19px; padding:21px 22px; min-height:132px; box-shadow:0 12px 30px rgba(0,0,0,.07); animation:rise .5s ease both; transition:transform .2s,border-color .2s,box-shadow .2s; }}
+    .metric-card:hover {{ transform:translateY(-4px); border-color:rgba(102,133,255,.4); box-shadow:0 18px 36px rgba(30,50,100,.13); }}
+    .metric-label {{ color:var(--muted); font-size:.78rem; font-weight:700; letter-spacing:.02em; }}
+    .metric-value {{ color:var(--text); font-size:2rem; font-weight:800; margin-top:9px; letter-spacing:-.06em; }}
+    .metric-foot {{ color:var(--muted); font-size:.74rem; margin-top:4px; }}
+    .section-card {{ background:var(--panel); border:1px solid var(--line); border-radius:20px; padding:22px; margin-bottom:16px; box-shadow:0 10px 28px rgba(0,0,0,.045); }}
+    .pill {{ display:inline-block; padding:6px 11px; border-radius:999px; background:rgba(102,133,255,.14); color:#91aaff; font-size:.72rem; font-weight:800; letter-spacing:.03em; }}
+    .welcome-small {{ font-size:.84rem; }}
+
+    /* Inputs, buttons and data */
+    div.stButton > button, div.stFormSubmitButton > button {{ border-radius:12px; border:1px solid var(--line); font-weight:700; min-height:44px; transition:all .18s ease; }}
+    div.stButton > button[kind="primary"], div.stFormSubmitButton > button[kind="primary"] {{ background:linear-gradient(110deg,#5578ff,#8058e8); border:0; color:white; box-shadow:0 8px 22px rgba(85,120,255,.22); }}
+    div.stButton > button:hover, div.stFormSubmitButton > button:hover {{ transform:translateY(-2px); border-color:#7892ff; box-shadow:0 9px 22px rgba(102,133,255,.17); }}
+    .stTextInput input,.stTextArea textarea,.stNumberInput input,.stDateInput input,.stTimeInput input {{ border-radius:12px !important; background:var(--panel2) !important; border-color:var(--line) !important; min-height:44px; }}
+    [data-baseweb="select"] > div {{ border-radius:12px !important; background:var(--panel2) !important; border-color:var(--line) !important; }}
+    [data-testid="stDataFrame"] {{ border:1px solid var(--line); border-radius:16px; overflow:hidden; }}
+    .stTabs [data-baseweb="tab-list"] {{ gap:7px; background:var(--panel2); padding:6px; border:1px solid var(--line); border-radius:14px; }}
+    .stTabs [data-baseweb="tab"] {{ border-radius:10px; padding:9px 16px; }}
+    .stTabs [aria-selected="true"] {{ background:rgba(102,133,255,.18); }}
+    [data-testid="stExpander"] {{ border:1px solid var(--line); border-radius:14px; overflow:hidden; }}
+    [data-testid="stMetric"] {{ background:var(--panel); border:1px solid var(--line); padding:16px 18px; border-radius:16px; }}
+    [data-testid="stAlert"] {{ border-radius:14px; }}
+    .stPlotlyChart {{ border:1px solid var(--line); border-radius:18px; padding:8px; background:var(--panel); }}
+
+    /* Login */
+    .login-visual {{ min-height:540px; height:100%; padding:38px; border-radius:28px; color:white; background:radial-gradient(circle at 85% 15%,rgba(255,255,255,.2),transparent 25%),linear-gradient(145deg,#172b68,#435bd1 55%,#7449c7); position:relative; overflow:hidden; display:flex; flex-direction:column; justify-content:space-between; box-shadow:0 25px 70px rgba(46,67,155,.25); }}
+    .login-visual:after {{ content:""; position:absolute; width:330px;height:330px;right:-100px;bottom:-150px;border:1px solid rgba(255,255,255,.25);border-radius:50%;box-shadow:0 0 0 35px rgba(255,255,255,.06),0 0 0 75px rgba(255,255,255,.04); }}
+    .login-visual h1 {{ color:white;font-size:3rem;line-height:1.03;letter-spacing:-.07em;margin:22px 0 14px; }}
+    .login-visual p {{ color:rgba(255,255,255,.78);max-width:390px;line-height:1.7; }}
+    .login-kicker {{ font-size:.7rem;letter-spacing:.2em;font-weight:800;color:#cbd6ff; }}
+    .login-feature {{ display:inline-flex;align-items:center;gap:9px;padding:10px 13px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.09);border-radius:12px;color:white;font-size:.82rem;margin:5px 5px 0 0; }}
+    [data-testid="stVerticalBlockBorderWrapper"] {{ background:var(--panel);border:1px solid var(--line);border-radius:26px;padding:22px 24px;box-shadow:0 18px 55px rgba(0,0,0,.08); }}
+    .login-panel h2 {{ margin:0 0 5px;font-size:1.7rem; }}
+    .live-dot {{ display:inline-block;width:8px;height:8px;border-radius:50%;background:#20c997;margin-right:8px;box-shadow:0 0 0 5px rgba(32,201,151,.12); }}
+    @keyframes rise {{ from {{opacity:0;transform:translateY(12px)}} to {{opacity:1;transform:translateY(0)}} }}
     footer {{ visibility:hidden; }}
+    @media(max-width:850px) {{ .block-container{{padding-top:1rem}} .login-visual{{min-height:300px;padding:26px}} .login-visual h1{{font-size:2.2rem}} .hero{{padding:25px}} }}
     </style>
     """, unsafe_allow_html=True)
 
@@ -325,59 +307,72 @@ def logout():
 # ----------------------------- AUTH -----------------------------
 
 def auth_screen():
-    st.markdown('<div class="login-wrap">', unsafe_allow_html=True)
-    st.markdown("""
-      <div class="login-logo">
-        <div class="symbol">🎓</div>
-        <h1>NEXUS</h1>
-        <p>One connected space for your school life.</p>
-      </div>
-    """, unsafe_allow_html=True)
-
-    login_tab, register_tab = st.tabs(["Sign in", "Create account"])
-
-    with login_tab:
-        with st.form("login_form"):
-            email = st.text_input("Email address", placeholder="you@school.com")
-            password = st.text_input("Password", type="password", placeholder="Your password")
-            submitted = st.form_submit_button("Sign in to NEXUS", use_container_width=True)
-        if submitted:
-            user = user_by_email(email)
-            if user and verify_password(password, user["password_hash"]):
-                st.session_state.user_id = user["id"]
-                st.session_state.page = "Dashboard"
-                safe_rerun()
-            else:
-                st.error("Incorrect email or password.")
-
-    with register_tab:
-        with st.form("register_form"):
-            full_name = st.text_input("Full name", placeholder="Alex Smith")
-            new_email = st.text_input("Email address", placeholder="alex@example.com")
-            new_password = st.text_input("Create password", type="password", help="Use at least 8 characters.")
-            role = st.selectbox("I am a...", ["Student", "Teacher"])
-            class_name = st.text_input("Class / group", placeholder="8B", help="For students.")
-            teacher_code = ""
-            if role == "Teacher":
-                teacher_code = st.text_input("Teacher invitation code", type="password")
-            create = st.form_submit_button("Create account", use_container_width=True)
-
-        if create:
-            if not full_name.strip() or not new_email.strip() or len(new_password) < 8:
-                st.error("Enter your name, a valid email and a password of at least 8 characters.")
-            elif user_by_email(new_email):
-                st.error("An account with this email already exists.")
-            elif role == "Teacher" and (not TEACHER_CODE or teacher_code != TEACHER_CODE):
-                st.error("Teacher registration is locked. The school administrator must configure SCHOOL_TEACHER_CODE.")
-            else:
-                execute(
-                    "INSERT INTO users(full_name,email,password_hash,role,class_name,created_at) VALUES(?,?,?,?,?,?)",
-                    (full_name.strip(), new_email.strip().lower(), hash_password(new_password),
-                     role.lower(), class_name.strip() if role == "Student" else "", now_str())
-                )
-                st.success("Account created! You can now sign in.")
-    st.markdown("</div>", unsafe_allow_html=True)
-    st.caption("NEXUS is a demonstration school platform. Do not enter sensitive personal information.")
+    left, right = st.columns([1.05, 0.95], gap="large", vertical_alignment="center")
+    with left:
+        st.markdown("""
+        <div class="login-visual">
+          <div>
+            <div class="login-kicker">✦ THE NEXT GENERATION OF SCHOOL</div>
+            <h1>Learning,<br>connected.</h1>
+            <p>A smarter space for lessons, progress and communication. Everything your school needs, in one beautifully organized place.</p>
+          </div>
+          <div>
+            <span class="login-feature">✧ AI learning assistant</span>
+            <span class="login-feature">◫ Progress tracking</span>
+            <span class="login-feature">↗ One connected platform</span>
+            <div style="margin-top:30px;color:rgba(255,255,255,.58);font-size:.72rem;letter-spacing:.12em;font-weight:700">NEXUS · SCHOOL MANAGEMENT</div>
+          </div>
+        </div>
+        """, unsafe_allow_html=True)
+    with right:
+        with st.container(border=True):
+            st.markdown("""
+            <div style="margin-bottom:22px">
+              <div class="pill">WELCOME TO NEXUS</div>
+              <h2 style="margin-top:14px">Your school space.</h2>
+              <div class="welcome-small">Sign in or create an account to continue.</div>
+            </div>
+            """, unsafe_allow_html=True)
+            login_tab, register_tab = st.tabs(["Sign in", "Create account"])
+            with login_tab:
+                with st.form("login_form"):
+                    email = st.text_input("Email address", placeholder="you@school.com")
+                    password = st.text_input("Password", type="password", placeholder="Your password")
+                    submitted = st.form_submit_button("Continue to NEXUS  →", use_container_width=True, type="primary")
+                if submitted:
+                    user = user_by_email(email)
+                    if user and verify_password(password, user["password_hash"]):
+                        st.session_state.user_id = user["id"]
+                        st.session_state.page = "Dashboard"
+                        safe_rerun()
+                    else:
+                        st.error("Incorrect email or password.")
+            with register_tab:
+                with st.form("register_form"):
+                    full_name = st.text_input("Full name", placeholder="Alex Smith")
+                    new_email = st.text_input("Email address", placeholder="alex@example.com")
+                    new_password = st.text_input("Create password", type="password", help="Use at least 8 characters.")
+                    role = st.selectbox("I am a...", ["Student", "Teacher"])
+                    class_name = st.text_input("Class / group", placeholder="8B", help="For students.")
+                    teacher_code = ""
+                    if role == "Teacher":
+                        teacher_code = st.text_input("Teacher invitation code", type="password")
+                    create = st.form_submit_button("Create my account  →", use_container_width=True, type="primary")
+                if create:
+                    if not full_name.strip() or not new_email.strip() or len(new_password) < 8:
+                        st.error("Enter your name, a valid email and a password of at least 8 characters.")
+                    elif user_by_email(new_email):
+                        st.error("An account with this email already exists.")
+                    elif role == "Teacher" and (not TEACHER_CODE or teacher_code != TEACHER_CODE):
+                        st.error("Teacher registration is locked. The school administrator must configure SCHOOL_TEACHER_CODE.")
+                    else:
+                        execute(
+                            "INSERT INTO users(full_name,email,password_hash,role,class_name,created_at) VALUES(?,?,?,?,?,?)",
+                            (full_name.strip(), new_email.strip().lower(), hash_password(new_password),
+                             role.lower(), class_name.strip() if role == "Student" else "", now_str())
+                        )
+                        st.success("Account created! You can now sign in.")
+    st.markdown('<div style="text-align:center;margin-top:22px" class="welcome-small">NEXUS is a demonstration school platform. Do not enter sensitive personal information.</div>', unsafe_allow_html=True)
 
 
 # ----------------------------- DASHBOARDS -----------------------------
