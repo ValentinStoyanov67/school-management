@@ -281,21 +281,34 @@ def safe_rerun():
     st.rerun()
 
 
-def get_openai_client():
+def get_groq_client():
+    """Create a Groq client through its OpenAI-compatible API endpoint."""
     key = ""
     try:
-        key = st.secrets.get("OPENAI_API_KEY", "")
+        key = st.secrets.get("GROQ_API_KEY", "")
     except Exception:
-        key = os.getenv("OPENAI_API_KEY", "")
+        pass
     if not key:
-        key = os.getenv("OPENAI_API_KEY", "")
+        key = os.getenv("GROQ_API_KEY", "")
     if not key:
         return None
     try:
         from openai import OpenAI
-        return OpenAI(api_key=key)
+        return OpenAI(
+            api_key=key,
+            base_url="https://api.groq.com/openai/v1",
+        )
     except Exception:
         return None
+
+
+def get_groq_model():
+    """Read an optional model override; use a current production model by default."""
+    try:
+        model = st.secrets.get("GROQ_MODEL", "")
+    except Exception:
+        model = ""
+    return model or os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
 
 
 def logout():
@@ -755,7 +768,7 @@ def ai_assistant_page(user):
     st.markdown("""
     <div class="section-card">
       <span class="live-dot"></span><b>AI assistant</b>
-      <p class="muted" style="margin:8px 0 0">Powered by OpenAI when an API key is configured. The assistant can explain concepts, help plan lessons and create practice questions.</p>
+      <p class="muted" style="margin:8px 0 0">Powered by Groq AI. Ask questions, get clear explanations, plan lessons and create practice questions.</p>
     </div>""",unsafe_allow_html=True)
     history=query("SELECT role,content FROM chat_messages WHERE user_id=? ORDER BY id DESC LIMIT 30",(user["id"],))
     for msg in reversed(history):
@@ -765,7 +778,7 @@ def ai_assistant_page(user):
     if prompt:
         execute("INSERT INTO chat_messages(user_id,role,content,created_at) VALUES(?,?,?,?)",
                 (user["id"],"user",prompt,now_str()))
-        client=get_openai_client()
+        client=get_groq_client()
         if client:
             with st.spinner("Thinking..."):
                 try:
@@ -779,17 +792,17 @@ def ai_assistant_page(user):
                     for m in reversed(recent):
                         messages.append({"role":m["role"],"content":m["content"]})
                     response=client.chat.completions.create(
-                        model=os.getenv("OPENAI_MODEL","gpt-4o-mini"),
+                        model=get_groq_model(),
                         messages=messages,
                         temperature=0.6,
                     )
                     answer=response.choices[0].message.content or "I couldn't generate a response. Please try again."
                 except Exception as e:
-                    answer="The AI service could not respond. Check your API key, model access and network connection. Details: "+str(e)[:250]
+                    answer="Groq could not complete the request. Check your GROQ_API_KEY, model availability and network connection. Details: "+str(e)[:250]
         else:
-            answer=("The AI assistant interface is ready, but no OpenAI API key is configured yet. "
-                    "Add OPENAI_API_KEY to Streamlit Cloud → App → Settings → Secrets, or to your local .env file. "
-                    "Then restart the app. You can use this page as soon as the key is available.")
+            answer=("The AI assistant is ready, but no Groq API key is configured. "
+                    "Add GROQ_API_KEY to Streamlit Cloud → App → Settings → Secrets, or to your local .env file. "
+                    "Create a key at https://console.groq.com/keys, save it, and restart the app.")
         execute("INSERT INTO chat_messages(user_id,role,content,created_at) VALUES(?,?,?,?)",
                 (user["id"],"assistant",answer,now_str()))
         safe_rerun()
